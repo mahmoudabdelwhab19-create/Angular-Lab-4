@@ -1,9 +1,10 @@
 <button
   class="btn btn-dark m-2"
-  (click)="toggleMode()">
+  (click)="toggleMode()" class="inline"  >
   Toggle Dark Mode
 </button>
-
+<a routerLink="/login" style="margin-left: 4px;" class="btn btn-secondary" >Login</a>
+<a routerLink="/signup" style="margin-left: 4px;" class="btn btn-secondary">Sign Up</a>
 <div [class.dark]="isDark">
   <app-nav-bar></app-nav-bar>
   <router-outlet></router-outlet>
