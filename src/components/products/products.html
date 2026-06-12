@@ -1,19 +1,22 @@
+    <select class="form-select m-2 " aria-label="Default select example" style="width: 90%;" 
+    (change)="onCategoryChange($event)"  >
+  <option selected value="0" >All</option>
+ @for(c of productCat ; track c.id){
+   <option [value]="c.id">{{c.name}}</option> 
+ }
+
+</select>
+<button routerLink="/form" class="btn btn-primary" >Add Product</button>
     <div class="row">
 @for(p of filterdList ; track p.id){
-    <div class="card col-6 m-3" style="width: 18rem;" [appLightBox] = "isNight"  >
+    <div class="card col-6 m-3" style="width: 18rem;"  >
   <img appZoom src="{{p.image}}" class="card-img-top" alt="{{p.title}}">
   <div class="card-body">
     <h5 class="card-title">{{p.title}}</h5>
     <p class="card-text">
-    @if(p.seeMore){
-      {{p.description}}
-    }
-    @else{
-      {{p.description | threeWords:3 }} 
-    }
-    @if(p.description.split(' ').length > 3){
-      <a href="#" (click)="p.seeMore = !p.seeMore">{{ p.seeMore ? 'See Less' : 'See More' }}</a>
-    }
+    
+      {{p.description }} 
+   
     </p>
     <div class="justify-content-between ">
     </div>
@@ -24,23 +27,24 @@
   {{ p.quantity === 0 ? 'out of stock' : p.quantity === 1 ? 'only 1 left' : p.quantity + ' items left' }}
 </span> 
 <div class="mt-2">
-  <input 
-    #countInput
-    type="number" 
-    class="form-control" 
-    style="width: 100px; display: inline-block; margin-top: 10px; margin-right: 5px;" 
-    [disabled]="p.quantity === 0" 
-    min="1" 
-    [max]="p.quantity" 
-    (input)="validateQuantity($event, p.quantity)"
-  >
+  <input type="number">
   
   <button 
     class="btn btn-success"
-    [disabled]="p.quantity === 0"
-    (click)="buyProduct(p, countInput.value)">
+    [disabled]="p.quantity === 0">
     Buy
   </button>
+  <a [routerLink]="['/products',p.id]" class="btn btn-warning">
+  details
+</a>
+
+<a [routerLink]="['/form',p.id]" class="btn btn-secondary">
+  Edit
+</a>
+
+<button (click)="del(p.id)" class="btn btn-danger">
+  Delete
+</button>
 </div>
 </div>
 </div>

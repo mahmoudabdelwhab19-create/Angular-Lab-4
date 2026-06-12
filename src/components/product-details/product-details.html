@@ -1,0 +1,34 @@
+
+    <div class="w-100">
+    <div class="card d-flex justify-content-center m-3" style="width: 18rem;"  >
+  <img appZoom src={{prod?.image}}  class="card-img-top" alt="{{prod?.title}}">
+  <div class="card-body">
+    <h5 class="card-title">{{prod?.title}}</h5>
+    <p class="card-text">
+    
+      {{prod?.description }} 
+   
+    </p>
+    <div class="justify-content-between ">
+    </div>
+    <div class="justify-content-between " style="width: 100%;" >
+    <span class="badge bg-success  ">{{prod?.price}}</span> 
+    <span style="margin-left: 4px; margin-right: 4px;" >{{prod?.quantity }}</span> 
+     <span class="badge bg-secondary">
+  {{ prod?.quantity === 0 ? 'out of stock' : prod?.quantity === 1 ? 'only 1 left' : prod?.quantity + ' items left' }}
+</span> 
+<div class="mt-2">
+  <input type="number">
+  
+  <button 
+    class="btn btn-success"
+    [disabled]="prod?.quantity === 0">
+    Buy
+  </button>
+</div>
+</div>
+</div>
+
+</div>
+
+</div>

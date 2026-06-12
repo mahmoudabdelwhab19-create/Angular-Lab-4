@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Radio } from './radio';
+import { NavBar } from './nav-bar';
 
-describe('Radio', () => {
-  let component: Radio;
-  let fixture: ComponentFixture<Radio>;
+describe('NavBar', () => {
+  let component: NavBar;
+  let fixture: ComponentFixture<NavBar>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Radio],
+      imports: [NavBar],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Radio);
+    fixture = TestBed.createComponent(NavBar);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -1,0 +1,10 @@
+<button
+  class="btn btn-dark m-2"
+  (click)="toggleMode()">
+  Toggle Dark Mode
+</button>
+
+<div [class.dark]="isDark">
+  <app-nav-bar></app-nav-bar>
+  <router-outlet></router-outlet>
+</div>

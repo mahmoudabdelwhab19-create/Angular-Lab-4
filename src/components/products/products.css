@@ -1,0 +1,13 @@
+:host-context(.dark) {
+  display: block;
+  background-color: black;
+  color: white;
+}
+:host-context(.dark) table {
+  color: white;
+}
+
+:host-context(.dark) .card {
+  background-color: gray;
+  color: white;
+}

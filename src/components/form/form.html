@@ -1,0 +1,114 @@
+<form #frm="ngForm" (ngSubmit)="handleSubmit()">
+
+  <div class="mb-3">
+    <label class="form-label">ID</label>
+
+    <input
+      type="number"
+      class="form-control"
+      name="id"
+      [(ngModel)]="newProduct.id"
+      #id="ngModel"
+      required
+      min="1">
+
+    @if(id.invalid && id.touched){
+      <small class="text-danger">ID is required</small>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Product Name</label>
+
+    <input
+      type="text"
+      class="form-control"
+      name="title"
+      [(ngModel)]="newProduct.title"
+      #title="ngModel"
+      required
+      minlength="3">
+
+    @if(title.invalid && title.touched){
+      <small class="text-danger">
+        Product name must be at least 3 characters
+      </small>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Price</label>
+
+    <input
+      type="number"
+      class="form-control"
+      name="price"
+      [(ngModel)]="newProduct.price"
+      #price="ngModel"
+      required
+      min="1">
+
+    @if(price.invalid && price.touched){
+      <small class="text-danger">Price must be greater than 0</small>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Quantity</label>
+
+    <input
+      type="number"
+      class="form-control"
+      name="quantity"
+      [(ngModel)]="newProduct.quantity"
+      #quantity="ngModel"
+      required
+      min="0">
+
+    @if(quantity.invalid && quantity.touched){
+      <small class="text-danger">Invalid quantity</small>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Image URL</label>
+
+    <input
+      type="text"
+      class="form-control"
+      name="image"
+      [(ngModel)]="newProduct.image"
+      #image="ngModel"
+      required>
+
+    @if(image.invalid && image.touched){
+      <small class="text-danger">Image is required</small>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Category</label>
+
+    @for(c of productCat ; track c.id){
+      <div>
+        <input
+          type="radio"
+          name="categoryId"
+          [value]="c.id"
+          [(ngModel)]="newProduct.categoryId"
+          required>
+
+        {{c.name}}
+      </div>
+    }
+  </div>
+
+  <button
+    class="btn btn-primary"
+    [disabled]="frm.invalid">
+
+    {{ isEdit ? 'Update' : 'Submit' }}
+
+  </button>
+
+</form>
